@@ -98,8 +98,8 @@ const mapUrl = (id?: RegionId) => id ? toolUrl + '?region=' + id : toolUrl
         <div class="map-legend"><span><i class="legend-locked" />准备中</span><span><i class="legend-open" />可挑战</span><span><i class="legend-lit" />已点亮</span></div>
       </section>
 
-      <section ref="preview" class="region-preview" tabindex="-1" aria-labelledby="preview-title">
-        <div class="preview-picture" :class="{ 'has-photo': selected.photoAlt, 'is-lit': lit.has(selectedId) }">
+      <section ref="preview" class="region-preview" :class="{ 'has-landscape-artwork': selected.artwork?.orientation === 'landscape' }" tabindex="-1" aria-labelledby="preview-title">
+        <div class="preview-picture" :class="{ 'has-photo': selected.photoAlt, 'is-lit': lit.has(selectedId) }" :data-region="selected.id">
           <img v-if="selected.photoAlt" :src="photoUrl(selected)" :alt="selected.photoAlt" />
           <svg v-else viewBox="-21 -16 1042 875" aria-hidden="true"><path v-for="path in selected.paths" :key="path" :d="path" /></svg>
           <span class="region-state" :class="{ 'is-lit': lit.has(selectedId) }">{{ status(selected) }}</span>
@@ -138,7 +138,7 @@ const mapUrl = (id?: RegionId) => id ? toolUrl + '?region=' + id : toolUrl
   <main v-else id="adventure-main" class="wrap challenge-main">
     <a class="back-link" :href="mapUrl(challengeRegion?.id)">← 返回拼图地图</a>
     <template v-if="challengeRegion">
-      <section class="challenge-hero">
+      <section class="challenge-hero" :class="{ 'has-landscape-artwork': challengeRegion.artwork?.orientation === 'landscape' }" :data-region="challengeRegion.id">
         <div>
           <p class="region-english" lang="en">{{ challengeRegion.english }}</p>
           <h1>{{ challengeRegion.name }}挑战</h1>
@@ -160,7 +160,7 @@ const mapUrl = (id?: RegionId) => id ? toolUrl + '?region=' + id : toolUrl
 
   <footer class="wrap adventure-footer">
     <p>趣味译名来自参考清单，仅供娱乐，非标准地名。游戏底图来自 <a href="https://commons.wikimedia.org/wiki/File:China_blank_province_map.svg">Newfraferz87 / Wikimedia Commons</a>（公有领域）。</p>
-    <p>地区图片经缩放和调色。<a href="https://commons.wikimedia.org/wiki/File:Flowers_arround_Lake_Sailimu,_aka_Sayram_-_Flickr_-_George_Lu.jpg">赛里木湖 · George Lu</a>，<a href="https://commons.wikimedia.org/wiki/File:Snow_and_Ice_World_festival_in_Harbin,_China_(3237678193).jpg">哈尔滨冰雪节 · Rincewind42</a>，均为 <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>。</p>
+    <p>地图配图为地区主题幻想插画。</p>
     <a v-if="editorUrl" class="editor-link" :href="editorUrl">打开本地题库编辑器 →</a>
   </footer>
 </template>

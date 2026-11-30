@@ -125,6 +125,10 @@ input[type="search"], .editor-main input:not([type="checkbox"]), .editor-main se
 .challenge-hero:has(> :only-child) { grid-template-columns: 1fr; min-height: 0; }
 .challenge-hero h1 { font-size: clamp(33px, 6vw, 57px); margin-top: 5px; }
 .challenge-hero img { width: 100%; height: 167px; border-radius: 8px; object-fit: cover; }
+:is(.preview-picture, .challenge-hero)[data-region="heilongjiang"] img { object-position: 34% 25%; }
+:is(.preview-picture, .challenge-hero)[data-region="xinjiang"] img { object-position: 50% 38%; }
+:is(.preview-picture, .challenge-hero)[data-region="inner-mongolia"] img { object-position: 50% 44%; }
+:is(.preview-picture, .challenge-hero)[data-region="sichuan"] img { object-position: 50% 57%; }
 .challenge-rules { color: var(--subtle); font-size: 14px; margin-top: 10px; }
 .challenge-score { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); padding: 14px 18px; margin-bottom: 12px; }
 .challenge-score.has-stamp { border-color: #a6b877; background: #edf1df; }
@@ -173,7 +177,10 @@ input[type="checkbox"] { accent-color: #3f6e49; width: 17px; height: 17px; flex-
   .puzzle-board { grid-template-columns: 1fr; gap: 10px; }
   .map-panel { padding: 11px 8px; }
   .region-preview { display: grid; grid-template-columns: minmax(0, 36%) minmax(0, 1fr); }
+  .region-preview.has-landscape-artwork { grid-template-columns: 1fr; }
   .preview-picture { height: auto; min-height: 130px; }
+  .region-preview.has-landscape-artwork .preview-picture { height: clamp(155px, 43vw, 260px); }
+  .region-preview .preview-picture[data-region="sichuan"] { height: clamp(175px, 52vw, 340px); }
   .preview-picture img, .preview-picture svg { height: 100%; position: absolute; inset: 0; }
   .preview-copy { padding: 12px; }
   .preview-copy h2 { font-size: 29px; }
@@ -184,6 +191,8 @@ input[type="checkbox"] { accent-color: #3f6e49; width: 17px; height: 17px; flex-
   .map-hero p { font-size: 14px; }
   .challenge-hero { min-height: 0; padding: 13px; grid-template-columns: minmax(0, 1fr) minmax(0, 30%); gap: 8px; }
   .challenge-hero img { height: 125px; }
+  .challenge-hero.has-landscape-artwork { grid-template-columns: 1fr; }
+  .challenge-hero.has-landscape-artwork img { height: clamp(135px, 42vw, 190px); }
   .question-list { grid-template-columns: 1fr; }
   .region-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

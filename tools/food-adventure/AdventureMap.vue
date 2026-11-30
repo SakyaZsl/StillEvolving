@@ -51,10 +51,7 @@ async function choose(id: RegionId, event: Event) {
         v-if="region.photoAlt"
         :href="photoUrl(region)"
         :clip-path="'url(#clip-' + region.id + ')'"
-        :x="region.anchor[0] - 250"
-        :y="region.anchor[1] - 216"
-        width="500"
-        height="435"
+        v-bind="region.artwork?.frame ?? { x: region.anchor[0] - 250, y: region.anchor[1] - 216, width: 500, height: 435 }"
         preserveAspectRatio="xMidYMid slice"
         class="piece-photo"
       />
