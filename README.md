@@ -33,6 +33,12 @@ npm run sync:life-data -- 49fceab4254c8c2df0f7cdb1b2959cab6c451b96
 
 同步脚本会先下载并解析全部章节，校验成功后再替换本地资料。更新后需核对条目数量、解析格式与上游评级规则，更新对应的快照测试及说明，再运行 `npm test` 和 `npm run build -- --base /StillEvolving/`。构建和访问时都不需要连接上游仓库。
 
+## 美食冒险地图
+
+地图入口为 `/tools/food-adventure/`，地区关卡可以用独立链接直接打开，例如 `/tools/food-adventure/?challenge=xinjiang`。首版开放新疆和黑龙江，打卡保存在当前浏览器。
+
+本地运行 `npm run dev` 后，打开 `/tools/food-adventure/editor.html` 按地区维护题库。每个开放关卡需要恰好 10 项体验。预览无误后导出 JSON，替换 `tools/food-adventure/question-bank.json`，再按现有流程发布。题目 ID 关联已有打卡，换成全新的体验时请删除旧题后新增。
+
 ## 发布到 GitHub Pages
 
 1. 在仓库的 [Settings → Pages](https://github.com/SakyaZsl/StillEvolving/settings/pages) 中，将 **Build and deployment → Source** 设为 **GitHub Actions**。

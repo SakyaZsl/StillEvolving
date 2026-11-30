@@ -1,0 +1,32 @@
+{
+  "xinjiang": {
+    "open": true,
+    "questions": [
+      { "id": "xj-baked-buns", "kind": "food", "text": "吃过新疆烤包子" },
+      { "id": "xj-lamb-skewers", "kind": "food", "text": "吃过新疆烤羊肉串" },
+      { "id": "xj-pilaf", "kind": "food", "text": "吃过新疆抓饭" },
+      { "id": "xj-dapanji", "kind": "food", "text": "吃过新疆大盘鸡" },
+      { "id": "xj-naan", "kind": "food", "text": "吃过刚出炉的馕" },
+      { "id": "xj-sayram", "kind": "place", "text": "看过赛里木湖" },
+      { "id": "xj-tianchi", "kind": "place", "text": "去过天山天池" },
+      { "id": "xj-kashgar", "kind": "place", "text": "逛过喀什古城" },
+      { "id": "xj-kanas", "kind": "place", "text": "游览过喀纳斯" },
+      { "id": "xj-nalati", "kind": "place", "text": "走过那拉提草原" }
+    ]
+  },
+  "heilongjiang": {
+    "open": true,
+    "questions": [
+      { "id": "hlj-guobaorou", "kind": "food", "text": "吃过哈尔滨锅包肉" },
+      { "id": "hlj-sausage", "kind": "food", "text": "尝过哈尔滨红肠" },
+      { "id": "hlj-madier", "kind": "food", "text": "吃过马迭尔冰棍" },
+      { "id": "hlj-stew", "kind": "food", "text": "吃过东北铁锅炖" },
+      { "id": "hlj-bread", "kind": "food", "text": "尝过哈尔滨大列巴" },
+      { "id": "hlj-ice-world", "kind": "place", "text": "去过哈尔滨冰雪大世界" },
+      { "id": "hlj-central-street", "kind": "place", "text": "逛过哈尔滨中央大街" },
+      { "id": "hlj-sophia", "kind": "place", "text": "到过圣索菲亚教堂广场" },
+      { "id": "hlj-xuexiang", "kind": "place", "text": "去过中国雪乡" },
+      { "id": "hlj-wudalianchi", "kind": "place", "text": "游览过五大连池" }
+    ]
+  }
+}

@@ -23,6 +23,14 @@ export const aiTools: AiTool[] = [
     coverFit: 'contain',
     tags: ['本地检索', '分类浏览'],
   },
+  {
+    slug: 'food-adventure',
+    name: '美食冒险地图',
+    description: '选一块地区拼图，勾选吃过的美食、去过的景点，用真实的旅行体验点亮地图。',
+    cover: 'tools/food-adventure/cover.svg',
+    coverFit: 'contain',
+    tags: ['旅行打卡', '拼图闯关'],
+  },
 ]
 
 export function toolPath(slug: string) {
