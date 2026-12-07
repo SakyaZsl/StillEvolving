@@ -17,8 +17,10 @@ const search = ref('')
 const progress = ref(readProgress())
 const saveFailed = ref(false)
 const preview = ref<HTMLElement>()
+const artworkDialog = ref<HTMLDialogElement>()
 
 const selected = computed(() => regionById.get(selectedId.value)!)
+const artworkRegion = computed(() => challengeId === null ? selected.value : challengeRegion)
 const open = new Set(regions.filter(region => publishedBank[region.id]?.open).map(region => region.id))
 const lit = computed(() => new Set([...open].filter(id => count(id) >= requiredItems)))
 const filtered = computed(() => {
@@ -54,6 +56,12 @@ async function selectFromList(id: RegionId) {
   selectRegion(id)
   await nextTick()
   preview.value?.focus()
+}
+
+function openArtwork(event: MouseEvent) {
+  const trigger = event.currentTarget as HTMLButtonElement
+  trigger.focus({ preventScroll: true })
+  artworkDialog.value?.showModal()
 }
 
 function toggle(id: string, checked: boolean) {
@@ -100,7 +108,11 @@ const mapUrl = (id?: RegionId) => id ? toolUrl + '?region=' + id : toolUrl
 
       <section ref="preview" class="region-preview" :class="{ 'has-landscape-artwork': selected.artwork?.orientation === 'landscape' }" tabindex="-1" aria-labelledby="preview-title">
         <div class="preview-picture" :class="{ 'has-photo': selected.photoAlt, 'is-lit': lit.has(selectedId) }" :data-region="selected.id">
-          <img v-if="selected.photoAlt" :src="photoUrl(selected)" :alt="selected.photoAlt" />
+          <template v-if="selected.photoAlt">
+            <img :src="photoUrl(selected)" :alt="selected.photoAlt" />
+            <button type="button" class="artwork-trigger" aria-haspopup="dialog" aria-controls="artwork-dialog"
+                    :aria-label="'查看' + selected.name + '插画大图'" @click="openArtwork"><span>查看大图</span></button>
+          </template>
           <svg v-else viewBox="-21 -16 1042 875" aria-hidden="true"><path v-for="path in selected.paths" :key="path" :d="path" /></svg>
           <span class="region-state" :class="{ 'is-lit': lit.has(selectedId) }">{{ status(selected) }}</span>
         </div>
@@ -146,7 +158,11 @@ const mapUrl = (id?: RegionId) => id ? toolUrl + '?region=' + id : toolUrl
           <p v-if="challenge?.open" class="challenge-rules">勾选你真实完成过的体验。每项 {{ pointsPerItem }} 分，完成 {{ requiredItems }} 项点亮拼图。</p>
           <p v-else class="challenge-rules">关卡准备中。这个地区的体验将陆续补充。</p>
         </div>
-        <img v-if="challengeRegion.photoAlt" :src="photoUrl(challengeRegion)" :alt="challengeRegion.photoAlt" />
+        <div v-if="challengeRegion.photoAlt" class="challenge-picture">
+          <img :src="photoUrl(challengeRegion)" :alt="challengeRegion.photoAlt" />
+          <button type="button" class="artwork-trigger" aria-haspopup="dialog" aria-controls="artwork-dialog"
+                  :aria-label="'查看' + challengeRegion.name + '插画大图'" @click="openArtwork"><span>查看大图</span></button>
+        </div>
       </section>
       <Checklist v-if="challenge?.open" :challenge="challenge" :checked="progress[challengeRegion.id] ?? []" @toggle="toggle" />
       <div v-if="challenge?.open" class="challenge-end">
@@ -157,6 +173,14 @@ const mapUrl = (id?: RegionId) => id ? toolUrl + '?region=' + id : toolUrl
     </template>
     <h1 v-else class="missing-region">找不到这个地区</h1>
   </main>
+
+  <dialog v-if="artworkRegion?.photoAlt" id="artwork-dialog" ref="artworkDialog" class="artwork-dialog"
+          :aria-label="artworkRegion.name + '插画大图'" @click.self="artworkDialog?.close()">
+    <div class="artwork-dialog-content">
+      <button type="button" class="artwork-close" aria-label="关闭大图" autofocus @click="artworkDialog?.close()">×</button>
+      <img :src="photoUrl(artworkRegion)" :alt="artworkRegion.photoAlt" />
+    </div>
+  </dialog>
 
   <footer class="wrap adventure-footer">
     <p>趣味译名来自参考清单，仅供娱乐，非标准地名。游戏底图来自 <a href="https://commons.wikimedia.org/wiki/File:China_blank_province_map.svg">Newfraferz87 / Wikimedia Commons</a>（公有领域）。</p>
