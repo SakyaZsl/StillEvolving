@@ -72,8 +72,12 @@ h2 { font-size: clamp(22px, 3.2vw, 31px); line-height: 1.25; }
 .puzzle-piece:has(.piece-photo) .piece-name { font-size: 28px; }
 .puzzle-piece:has(.piece-photo) .piece-label.is-compact .piece-name { font-size: 16px; }
 .piece-label.is-compact .piece-nickname { font-size: 9px; stroke-width: 3px; transform: translateY(-11px); }
+.puzzle-piece[data-region="shanxi"]:has(.piece-photo) .piece-name { font-size: 22px; }
+.puzzle-piece[data-region="chongqing"] .piece-nickname { transform: translateY(-19px); }
+.puzzle-piece[data-region="fujian"] .piece-nickname { font-size: 9px; stroke-width: 3px; transform: translate(-9px, -14px); }
 .puzzle-piece[data-region="guangdong"] .piece-nickname { font-size: 11px; stroke-width: 3px; transform: translate(5px, -20px); }
-.puzzle-piece[data-region="guangxi"] .piece-nickname { font-size: 12px; stroke-width: 3px; transform: translateY(-14px); }
+.puzzle-piece[data-region="jiangsu"] .piece-nickname { font-size: 12px; stroke-width: 3px; transform: translate(10px, -9px); }
+.puzzle-piece:is([data-region="guangxi"], [data-region="guizhou"], [data-region="hebei"], [data-region="henan"], [data-region="hubei"], [data-region="hunan"], [data-region="jiangxi"], [data-region="liaoning"], [data-region="shandong"], [data-region="shanxi"], [data-region="zhejiang"]) .piece-nickname { font-size: 12px; stroke-width: 3px; transform: translateY(-14px); }
 .piece-check circle { fill: #315b34; stroke: #e8f2b9; stroke-width: 2px; }
 .piece-check path { fill: none; stroke: #fffbdc; stroke-width: 3px; stroke-linecap: round; stroke-linejoin: round; }
 .piece-marker { fill: #f5d87e; stroke: #964924; stroke-width: 3px; pointer-events: none; }
@@ -90,7 +94,9 @@ h2 { font-size: clamp(22px, 3.2vw, 31px); line-height: 1.25; }
 .preview-picture.is-lit img { filter: none; }
 .preview-picture svg { width: 100%; height: 100%; padding: 18px; background: radial-gradient(ellipse, #f0e7d2, #e4d7b7); fill: #a18e64; stroke: #736747; stroke-width: 2; }
 .region-state { position: absolute; top: 11px; left: 11px; background: #fff4d9; color: #684a31; border-radius: 4px; padding: 4px 8px; font-size: 12px; font-weight: 740; }
-.preview-picture[data-region="guangdong"] .region-state { inset: auto 11px 11px auto; }
+.preview-picture:is([data-region="fujian"], [data-region="guangdong"], [data-region="hunan"]) .region-state { inset: auto 11px 11px auto; }
+.preview-picture:is([data-region="chongqing"], [data-region="guizhou"], [data-region="hubei"]) .region-state { inset: auto auto 11px 11px; }
+.preview-picture[data-region="sichuan"] .region-state { inset: 11px 11px auto auto; }
 .region-state.is-lit { background: #dcefae; color: #315e35; }
 .preview-copy { padding: 18px; }
 .preview-copy h2 { font-family: var(--display); font-size: 36px; }
@@ -137,9 +143,9 @@ input[type="search"], .editor-main input:not([type="checkbox"]), .editor-main se
 :is(.preview-picture, .challenge-hero)[data-region="ningxia"] img { object-position: 50% 60%; }
 :is(.preview-picture, .challenge-hero)[data-region="xinjiang"] img { object-position: 50% 38%; }
 :is(.preview-picture, .challenge-hero)[data-region="inner-mongolia"] img { object-position: 50% 44%; }
-:is(.preview-picture, .challenge-hero)[data-region="sichuan"] img { object-position: 50% 57%; }
-.region-preview.has-landscape-artwork .preview-picture:is([data-region="guangdong"], [data-region="guangxi"], [data-region="yunnan"]),
-.challenge-hero.has-landscape-artwork:is([data-region="guangdong"], [data-region="guangxi"], [data-region="yunnan"]) img { height: auto; aspect-ratio: 4 / 3; }
+.region-preview.has-landscape-artwork .preview-picture:is([data-region="chongqing"], [data-region="fujian"], [data-region="guangdong"], [data-region="guangxi"], [data-region="guizhou"], [data-region="hebei"], [data-region="henan"], [data-region="hubei"], [data-region="hunan"], [data-region="jiangsu"], [data-region="jiangxi"], [data-region="sichuan"], [data-region="yunnan"]),
+.region-preview.has-landscape-artwork .preview-picture:is([data-region="liaoning"], [data-region="shandong"], [data-region="shanxi"], [data-region="zhejiang"]),
+.challenge-hero.has-landscape-artwork:is([data-region="chongqing"], [data-region="fujian"], [data-region="guangdong"], [data-region="guangxi"], [data-region="guizhou"], [data-region="hebei"], [data-region="henan"], [data-region="hubei"], [data-region="hunan"], [data-region="jiangsu"], [data-region="jiangxi"], [data-region="liaoning"], [data-region="shandong"], [data-region="shanxi"], [data-region="sichuan"], [data-region="yunnan"], [data-region="zhejiang"]) img { height: auto; aspect-ratio: 4 / 3; }
 .challenge-rules { color: var(--subtle); font-size: 14px; margin-top: 10px; }
 .challenge-score { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); padding: 14px 18px; margin-bottom: 12px; }
 .challenge-score.has-stamp { border-color: #a6b877; background: #edf1df; }
@@ -191,7 +197,6 @@ input[type="checkbox"] { accent-color: #3f6e49; width: 17px; height: 17px; flex-
   .region-preview.has-landscape-artwork { grid-template-columns: 1fr; }
   .preview-picture { height: auto; min-height: 130px; }
   .region-preview.has-landscape-artwork .preview-picture { height: clamp(155px, 43vw, 260px); }
-  .region-preview .preview-picture[data-region="sichuan"] { height: clamp(175px, 52vw, 340px); }
   .preview-picture img, .preview-picture svg { height: 100%; position: absolute; inset: 0; }
   .preview-copy { padding: 12px; }
   .preview-copy h2 { font-size: 29px; }
