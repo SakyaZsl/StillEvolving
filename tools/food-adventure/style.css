@@ -72,7 +72,7 @@ h2 { font-size: clamp(22px, 3.2vw, 31px); line-height: 1.25; }
 .puzzle-piece:has(.piece-photo) .piece-name { font-size: 28px; }
 .puzzle-piece:has(.piece-photo) .piece-label.is-compact .piece-name { font-size: 16px; }
 .piece-label.is-compact .piece-nickname { font-size: 9px; stroke-width: 3px; transform: translateY(-11px); }
-.puzzle-piece:is([data-region="anhui"], [data-region="shanxi"]):has(.piece-photo) .piece-name { font-size: 22px; }
+.puzzle-piece:is([data-region="anhui"], [data-region="gansu"], [data-region="shanxi"]):has(.piece-photo) .piece-name { font-size: 22px; }
 .puzzle-piece[data-region="anhui"] .piece-nickname { font-size: 11px; stroke-width: 3px; transform: translate(6px, -15px); }
 .puzzle-piece[data-region="chongqing"] .piece-nickname { transform: translateY(-19px); }
 .puzzle-piece[data-region="fujian"] .piece-nickname { font-size: 9px; stroke-width: 3px; transform: translate(-9px, -14px); }
@@ -80,7 +80,7 @@ h2 { font-size: clamp(22px, 3.2vw, 31px); line-height: 1.25; }
 .puzzle-piece[data-region="hainan"]:has(.piece-photo) .piece-name { font-size: 14px; stroke-width: 3px; transform: translateX(3px); }
 .puzzle-piece[data-region="hainan"] .piece-nickname { font-size: 7px; stroke-width: 2px; transform: translate(-4px, -17px); }
 .puzzle-piece[data-region="jiangsu"] .piece-nickname { font-size: 12px; stroke-width: 3px; transform: translate(10px, -9px); }
-.puzzle-piece:is([data-region="guangxi"], [data-region="guizhou"], [data-region="hebei"], [data-region="henan"], [data-region="hubei"], [data-region="hunan"], [data-region="jiangxi"], [data-region="liaoning"], [data-region="shandong"], [data-region="shanxi"], [data-region="zhejiang"]) .piece-nickname { font-size: 12px; stroke-width: 3px; transform: translateY(-14px); }
+.puzzle-piece:is([data-region="gansu"], [data-region="guangxi"], [data-region="guizhou"], [data-region="hebei"], [data-region="henan"], [data-region="hubei"], [data-region="hunan"], [data-region="jiangxi"], [data-region="liaoning"], [data-region="shandong"], [data-region="shanxi"], [data-region="zhejiang"]) .piece-nickname { font-size: 12px; stroke-width: 3px; transform: translateY(-14px); }
 .piece-check circle { fill: #315b34; stroke: #e8f2b9; stroke-width: 2px; }
 .piece-check path { fill: none; stroke: #fffbdc; stroke-width: 3px; stroke-linecap: round; stroke-linejoin: round; }
 .piece-marker { fill: #f5d87e; stroke: #964924; stroke-width: 3px; pointer-events: none; }
@@ -217,9 +217,9 @@ input[type="checkbox"] { accent-color: #3f6e49; width: 17px; height: 17px; flex-
   .question-list { grid-template-columns: 1fr; }
   .region-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-.region-preview.has-landscape-artwork .preview-picture:is([data-region="anhui"], [data-region="hainan"], [data-region="taiwan"]) { height: auto; min-height: 0; }
-.region-preview .preview-picture:is([data-region="anhui"], [data-region="hainan"], [data-region="taiwan"]) img { position: static; height: auto; }
-.challenge-hero.has-landscape-artwork:is([data-region="anhui"], [data-region="hainan"], [data-region="taiwan"]) img { height: auto; }
+.region-preview.has-landscape-artwork .preview-picture:is([data-region="anhui"], [data-region="gansu"], [data-region="hainan"], [data-region="taiwan"]) { height: auto; min-height: 0; }
+.region-preview .preview-picture:is([data-region="anhui"], [data-region="gansu"], [data-region="hainan"], [data-region="taiwan"]) img { position: static; height: auto; }
+.challenge-hero.has-landscape-artwork:is([data-region="anhui"], [data-region="gansu"], [data-region="hainan"], [data-region="taiwan"]) img { height: auto; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
