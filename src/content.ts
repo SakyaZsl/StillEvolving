@@ -1,3 +1,4 @@
+import { kaishengBusinessMonitoring } from './content/kaisheng-business-monitoring'
 import { zhongfeiRefactor } from './content/zhongfei-refactor'
 import { zhongfeiCompatibility } from './content/zhongfei-compatibility'
 
@@ -148,14 +149,15 @@ export const companies: Company[] = [
     name: '凯盛',
     period: '当前任职',
     current: true,
-    line: '现在的工作经历',
+    line: 'H5 业务埋点 · HertzBeat 告警监控',
     landmark: 'tower',
     overview: {
       title: '工作经历概览',
-      summary: '当前任职信息',
-      intro: '凯盛是我目前任职的公司。',
+      summary: '当前任职与业务监控项目',
+      intro: '在凯盛，我参与 H5 业务监控，负责从前端埋点中定义指标，配置 HertzBeat 告警和企业微信通知，并维护巡检流程。',
       facts: [{ label: '任职状态', value: '当前任职' }],
     },
+    topics: [kaishengBusinessMonitoring],
   },
   {
     slug: 'zhongfei',
